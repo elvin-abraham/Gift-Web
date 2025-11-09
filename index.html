@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .highlight {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #othersBtn {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Gift Box Styles */
+        .gift-section {
+            margin: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gift-label {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .gift-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .gift-box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: giftPulse 2s infinite;
+        }
+
+        .box-bottom {
+            position: absolute;
+            width: 80%;
+            height: 60%;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            bottom: 0;
+            left: 10%;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .box-lid {
+            position: absolute;
+            width: 90%;
+            height: 40%;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            top: 0;
+            left: 5%;
+            border-radius: 10px;
+            transform-origin: bottom center;
+            transition: transform 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .ribbon {
+            position: absolute;
+            background: #FFD700;
+            z-index: 2;
+        }
+
+        .ribbon-horizontal {
+            width: 100%;
+            height: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .ribbon-vertical {
+            width: 20px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bow {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #FFD700;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .bow:before, .bow:after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #FFD700;
+            border-radius: 50%;
+        }
+
+        .bow:before {
+            top: -15px;
+            left: -15px;
+        }
+
+        .bow:after {
+            bottom: -15px;
+            right: -15px;
+        }
+
+        /* Text Message Styles */
+        .text-message {
+            position: absolute;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            text-align: center;
+            width: 100%;
+            opacity: 0;
+            z-index: 5;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            animation: textGlow 2s infinite alternate;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Falling Celebration Styles */
+        .falling-celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .falling-item {
+            position: absolute;
+            font-size: 2rem;
+            top: -50px;
+            opacity: 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Name Item Styles */
+        .name-item {
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            top: -50px;
+            opacity: 0;
+            padding: 5px 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes giftPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes lidOpen {
+            0% { transform: rotateX(0); }
+            100% { transform: rotateX(-110deg); }
+        }
+
+        @keyframes falling {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh);
+            }
+        }
+
+        @keyframes fallingStraight {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh);
+            }
+        }
+
+        @keyframes textReveal {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -30%);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 30px rgba(255, 215, 0, 0.7);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            top: -10px;
+            opacity: 0;
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            p {
+                font-size: 1.2rem;
+            }
+            
+            button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .gift-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .falling-item {
+                font-size: 1.5rem;
+            }
+            
+            .text-message {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .gift-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .falling-item {
+                font-size: 1.2rem;
+            }
+            
+            .text-message {
+                font-size: 0.9rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="stars" id="stars"></div>
+        <div class="falling-celebration" id="fallingCelebration"></div>
+        
+        <div id="mainContent">
+            <h1>Congratulations <span class="highlight">Abel</span> and <span class="highlight">Alison</span>!</h1>
+            <p>You've sold the maximum number of gift coupons! Thankyou for your hard work and dedication.</p>
+            
+            <div class="gift-section">
+                <div class="gift-label">Tap to Open Your Gift!</div>
+                <div class="gift-container" id="giftContainer">
+                    <div class="gift-box">
+                        <div class="box-bottom"></div>
+                        <div class="box-lid" id="boxLid">
+                            <div class="ribbon ribbon-horizontal"></div>
+                            <div class="ribbon ribbon-vertical"></div>
+                            <div class="bow"></div>
+                        </div>
+                    </div>
+                    <div class="celebration-items" id="celebrationItems"></div>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button id="othersBtn">Click Here for Others</button>
+            </div>
+        </div>
+        
+        <div id="othersContent" class="hidden">
+            <h1>Congratulations to <span class="highlight">Everyone</span>!</h1>
+            <p>Thank you all for your cooperation and for finishing the coupons! Each one of you contributed to this success.</p>
+            
+            <div class="falling-celebration" id="othersFallingCelebration"></div>
+            
+            <div class="buttons">
+                <button id="backBtn">Back to Main</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // Gift box functionality
+        const giftContainer = document.getElementById('giftContainer');
+        const boxLid = document.getElementById('boxLid');
+        const celebrationItemsContainer = document.getElementById('celebrationItems');
+        const fallingCelebrationContainer = document.getElementById('fallingCelebration');
+        let giftOpened = false;
+
+        // Love symbols and celebration emojis
+        const celebrationSymbols = [
+            '❤', '💗', '💓', '💞', '🎉', 
+            '🎊',  '🌟', '✨', '💫', '🎈', '⭐'
+        ];
+
+        // Names for the others section
+        const names = [
+            'Jasmine chechi',
+            'Jeremy',
+            'Christy',
+            'John Alex',
+            'Juwan',
+            'Agur'
+        ];
+
+        giftContainer.addEventListener('click', openGift);
+
+        function openGift() {
+            if (giftOpened) return;
+            
+            giftOpened = true;
+            
+            // Open the lid
+            boxLid.style.animation = 'lidOpen 1s forwards';
+            
+            // Create text message from the gift
+            setTimeout(() => {
+                createTextMessage();
+            }, 500);
+            
+            // Create falling celebration from above
+            createFallingCelebration();
+        }
+
+        function createTextMessage() {
+            const textMessage = document.createElement('div');
+            textMessage.classList.add('text-message');
+            textMessage.textContent = 'oru coupon book oode tharatte vikkan? 🙂😂';
+            textMessage.style.animation = 'textReveal 1s forwards, textGlow 2s infinite alternate';
+            
+            celebrationItemsContainer.appendChild(textMessage);
+            
+            // Create confetti
+            createConfetti();
+        }
+
+        function createFallingCelebration() {
+            const fallingItemCount = 50;
+            
+            for (let i = 0; i < fallingItemCount; i++) {
+                const item = document.createElement('div');
+                item.classList.add('falling-item');
+                item.textContent = celebrationSymbols[Math.floor(Math.random() * celebrationSymbols.length)];
+                
+                // Random horizontal position
+                const left = Math.random() * 100;
+                
+                item.style.left = `${left}%`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 2;
+                const duration = 3 + Math.random() * 2;
+                
+                item.style.animation = `falling ${duration}s linear ${delay}s forwards`;
+                
+                fallingCelebrationContainer.appendChild(item);
+                
+                // Remove item after animation
+                setTimeout(() => {
+                    item.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+
+        function createFallingNames() {
+            const othersFallingCelebration = document.getElementById('othersFallingCelebration');
+            
+            // Create falling names
+            names.forEach((name, index) => {
+                const nameItem = document.createElement('div');
+                nameItem.classList.add('name-item');
+                nameItem.textContent = name;
+                
+                // Random horizontal position
+                const left = 10 + Math.random() * 80;
+                
+                nameItem.style.left = `${left}%`;
+                
+                // Staggered animation delay
+                const delay = index * 0.5;
+                const duration = 5 + Math.random() * 2;
+                
+                // Use straight falling animation without rotation
+                nameItem.style.animation = `fallingStraight ${duration}s linear ${delay}s forwards`;
+                
+                othersFallingCelebration.appendChild(nameItem);
+                
+                // Remove item after animation
+                setTimeout(() => {
+                    nameItem.remove();
+                }, (duration + delay) * 1000);
+            });
+            
+            // Create falling celebration items (increased quantity for larger area)
+            for (let i = 0; i < 60; i++) {
+                const item = document.createElement('div');
+                item.classList.add('falling-item');
+                item.textContent = celebrationSymbols[Math.floor(Math.random() * celebrationSymbols.length)];
+                
+                // Random horizontal position
+                const left = Math.random() * 100;
+                
+                item.style.left = `${left}%`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 3;
+                const duration = 3 + Math.random() * 2;
+                
+                item.style.animation = `falling ${duration}s linear ${delay}s forwards`;
+                
+                othersFallingCelebration.appendChild(item);
+                
+                // Remove item after animation
+                setTimeout(() => {
+                    item.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+
+        // Function to create confetti
+        function createConfetti() {
+            const container = document.querySelector('.container');
+            const colors = ['#FF5252', '#FF4081', '#E040FB', '#7C4DFF', '#536DFE', '#448AFF', '#40C4FF', '#18FFFF', '#64FFDA', '#69F0AE', '#B2FF59', '#EEFF41', '#FFFF00', '#FFD740', '#FFAB40', '#FF6E40'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `falling ${2 + Math.random() * 3}s linear forwards`;
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Button functionality
+        const mainContent = document.getElementById('mainContent');
+        const othersContent = document.getElementById('othersContent');
+        const othersBtn = document.getElementById('othersBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        othersBtn.addEventListener('click', () => {
+            mainContent.classList.add('hidden');
+            othersContent.classList.remove('hidden');
+            createConfetti();
+            createFallingNames();
+        });
+        
+        backBtn.addEventListener('click', () => {
+            othersContent.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            createConfetti();
+            createFallingCelebration();
+        });
+    </script>
+</body>
+</html>

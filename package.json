@@ -1,0 +1,12 @@
+{
+  "name": "congratulations-website",
+  "version": "1.0.0",
+  "description": "A celebration website for Abel and Alison",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s"
+  },
+  "keywords": ["congratulations", "celebration", "website"],
+  "author": "Your Name",
+  "license": "MIT"
+}
